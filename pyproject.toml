@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meshweaver"
+version = "1.0.0"
+description = "Zero-Dependency P2P Async Task Broker for Edge Computing"
+readme = "README.md"
+authors = [
+    { name = "MeshWeaver Developers" }
+]
+keywords = ["p2p", "kademlia", "dht", "asyncio", "task-queue", "gossip", "edge-computing"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Topic :: System :: Distributed Computing",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "cloudpickle>=3.0.0",
+    "rich>=13.0.0",
+    "psutil>=5.9.0"
+]
+
+[project.scripts]
+meshweaver = "meshweaver.cli:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
