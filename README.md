@@ -29,7 +29,8 @@ When a node submits a compute task, the network cryptographically negotiates and
 ### 1. Installation
 
 ```bash
-cd scratch/meshweaver
+git clone https://github.com/mylifeastanmay-hub/meshweaver.git
+cd meshweaver
 pip install -e .
 ```
 
