@@ -52,11 +52,12 @@ class SecurityEngine:
         if abs(now - msg.timestamp) > self.max_timestamp_delta:
             return False, f"Message timestamp delta too large ({abs(now - msg.timestamp):.1f}s)"
 
-        # 2. Nonce anti-replay check
+        # 2. Nonce anti-replay check (scoped by msg_type so responses sharing correlation msg_id succeed on loopback)
         self._cleanup_nonces(now)
-        if msg.msg_id in self._seen_nonces:
+        nonce_key = f"{msg.msg_type.value}:{msg.msg_id}"
+        if nonce_key in self._seen_nonces:
             return False, f"Replay attack detected: duplicate msg_id '{msg.msg_id}'"
-        self._seen_nonces[msg.msg_id] = msg.timestamp
+        self._seen_nonces[nonce_key] = msg.timestamp
 
         # 3. Signature verification
         msg_dict = msg.to_dict()
