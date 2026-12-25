@@ -10,8 +10,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -35,3 +35,10 @@ htmlcov/
 .idea/
 *.swp
 *.swo
+
+# Web workbench & deployment artifacts
+node_modules/
+web/node_modules/
+web/dist/
+.vercel/
+web/.vercel/

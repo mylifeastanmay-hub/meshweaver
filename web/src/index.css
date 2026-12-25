@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bp-bg: #173A66;
+  --bp-line: #9FC6FF;
+  --bp-line-dim: rgba(159, 198, 255, 0.38);
+  --bp-text: #EAF3FF;
+  --bp-text-dim: rgba(234, 243, 255, 0.72);
+  --bp-grid-minor: rgba(255, 255, 255, 0.06);
+  --bp-grid-major: rgba(255, 255, 255, 0.12);
+  --bp-hatch: repeating-linear-gradient(
+    45deg,
+    rgba(159, 198, 255, 0.32) 0px,
+    rgba(159, 198, 255, 0.32) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+  --bp-hatch-dense: repeating-linear-gradient(
+    45deg,
+    rgba(234, 243, 255, 0.38) 0px,
+    rgba(234, 243, 255, 0.38) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  --bp-crosshatch: repeating-linear-gradient(
+      45deg,
+      rgba(159, 198, 255, 0.18) 0px,
+      rgba(159, 198, 255, 0.18) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(159, 198, 255, 0.18) 0px,
+      rgba(159, 198, 255, 0.18) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+@layer base {
+  html {
+    background-color: var(--bp-bg);
+    color: var(--bp-text);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bp-bg);
+    background-image:
+      linear-gradient(to right, var(--bp-grid-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bp-grid-major) 1px, transparent 1px),
+      linear-gradient(to right, var(--bp-grid-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bp-grid-minor) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-attachment: fixed;
+    color: var(--bp-text);
+    font-family: 'Spline Sans Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-radius: 0px;
+    box-shadow: none;
+  }
+
+  ::selection {
+    background: #EAF3FF;
+    color: #173A66;
+  }
+}
+
+/* Blueprint surfaces — strictly transparent with pale #9FC6FF linework */
+.bp-frame {
+  border: 1px solid var(--bp-line);
+  background: transparent;
+}
+
+.bp-frame-dashed {
+  border: 1px dashed var(--bp-line);
+  background: transparent;
+}
+
+@layer utilities {
+  .bp-hatch {
+    background-image: var(--bp-hatch);
+  }
+
+  .bp-hatch-dense {
+    background-image: var(--bp-hatch-dense);
+  }
+
+  .bp-crosshatch {
+    background-image: var(--bp-crosshatch);
+  }
+}
+
+/* Blueprint buttons */
+.bp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid var(--bp-line);
+  background: transparent;
+  color: var(--bp-text);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+  white-space: nowrap;
+}
+
+.bp-btn:hover:not(:disabled) {
+  background-image: var(--bp-hatch);
+}
+
+.bp-btn:active:not(:disabled),
+.bp-btn[data-active='true'] {
+  background-color: var(--bp-text);
+  color: var(--bp-bg);
+  background-image: none;
+}
+
+.bp-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.bp-btn-dashed {
+  border-style: dashed;
+}
+
+/* Inputs & selects */
+.bp-input {
+  border: 1px solid var(--bp-line);
+  background: rgba(23, 58, 102, 0.55);
+  color: var(--bp-text);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  outline: none;
+  width: 100%;
+}
+
+.bp-input:focus {
+  background-image: var(--bp-hatch);
+  border-color: var(--bp-text);
+}
+
+.bp-input option {
+  background: #173A66;
+  color: #EAF3FF;
+}
+
+/* Blueprint range slider — flat square Drafting Room styling */
+input[type='range'].bp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].bp-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--bp-line);
+}
+
+input[type='range'].bp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  border: 1px solid var(--bp-text);
+  background-color: var(--bp-bg);
+  background-image: var(--bp-hatch-dense);
+  margin-top: -8.5px;
+}
+
+input[type='range'].bp-range::-moz-range-track {
+  height: 1px;
+  background: var(--bp-line);
+}
+
+input[type='range'].bp-range::-moz-range-thumb {
+  width: 12px;
+  height: 18px;
+  border: 1px solid var(--bp-text);
+  background-color: var(--bp-bg);
+  background-image: var(--bp-hatch-dense);
+  border-radius: 0px;
+}
+
+/* Circled two-digit numbering (01, 02, 03) as specified in Drafting Room system */
+.bp-circle-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  min-width: 1.55rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 9999px !important;
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--bp-text);
+  line-height: 1;
+}
+
+.bp-circle-num-active {
+  background-image: var(--bp-hatch-dense);
+  border-color: var(--bp-text);
+}
+
+/* SVG animations */
+@keyframes bp-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bp-animate-dash {
+  animation: bp-dash-flow 1.2s linear infinite;
+}
+
+@keyframes bp-pulse-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.bp-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bp-pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes bp-packet-move {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.bp-packet {
+  animation: bp-packet-move 1.1s linear forwards;
+}
+
+/* Scrollbar — blueprint minimal */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bp-bg);
+  border-left: 1px solid var(--bp-line-dim);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bp-line-dim);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bp-line);
+}
+
+/* Utility for safe thin hairline dividers */
+.bp-rule {
+  border-color: var(--bp-line);
+}
+.bp-rule-dim {
+  border-color: var(--bp-line-dim);
+}

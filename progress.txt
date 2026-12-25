@@ -1,0 +1,19 @@
+MeshWeaver v2.0 Drafting Room Blueprint Workbench — Execution Progress
+=====================================================================
+[2026-12-25] Baseline check:
+- Repo: C:\Users\mylif\.gemini\antigravity\scratch\meshweaver (branch: main, clean)
+- Python venv pytest: C:\Users\mylif\venv\Scripts\python.exe lacks pytest; default python (C:\Python311\python.exe) ran pytest tests -q -> 11 passed, 1 failed (pre-existing self-route replay-nonce bug in test_p2p_mesh_task_execution; meshweaver/ and tests/ left untouched per instruction).
+- Node v24.14.0, npm 11.9.0, vercel CLI, coderabbit CLI confirmed installed.
+
+[2026-12-25] Web workbench build:
+- Updated .gitignore to ignore node_modules/, web/node_modules/, web/dist/, .vercel/, web/.vercel/.
+- Scaffolded web/ (Vite 6 + React 18 + TypeScript 5.7 + Tailwind CSS 3.4).
+- Implemented Drafting Room (#173A66, #9FC6FF, #EAF3FF, 24px/120px graph grid, 45° diagonal hatching, 0px radius, no shadows, Saira + Spline Sans Mono).
+- Implemented Web Crypto SHA-1 160-bit Node IDs, BigInt XOR distance & k-bucket index, HMAC-SHA256 canonical envelope signing.
+- Implemented real browser compute workloads: Monte Carlo pi, Prime Sieve, SHA-256 batch, Matrix Mul NxN.
+- Fixed TS6133 unused React import, added mountedRef guards in async dispatch loop, replaced &amp; in JSX string props.
+- Running npx tsc --noEmit; npm run build.
+- Build passed (tsc + vite build): index.html 0.98 kB, CSS 19.36 kB (after moving .bp-hatch* into @layer utilities), JS 203.02 kB.
+- CodeRabbit CLI: rate limited (free allowance exhausted: 3/3 included reviews used; 57s cooldown). Performed manual security/bug/memory-leak review — caught & fixed missing @layer utilities for hover:bp-hatch, unused React import, and mountedRef guards on async loops.
+- Deployed to Vercel production: https://meshweaver-dht.vercel.app (deployment: https://meshweaver-5yeogjfck-mylifeastanmay-5253s-projects.vercel.app), verified HTTP 200.
+- Updated README.md with live Vercel URL and Drafting Room workbench documentation.

@@ -3,13 +3,37 @@
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Networking](https://img.shields.io/badge/Networking-AsyncIO_Sockets-00599C?style=for-the-badge)](https://docs.python.org/3/library/asyncio.html)
 [![DHT](https://img.shields.io/badge/Topology-Kademlia_DHT-6366F1?style=for-the-badge)](https://en.wikipedia.org/wiki/Kademlia)
+[![Live Workbench](https://img.shields.io/badge/Live_Workbench-meshweaver--dht.vercel.app-173A66?style=for-the-badge)](https://meshweaver-dht.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 > **Pure Python Decentralized Compute Mesh & Dynamic Load Router for Edge Computing Clusters**
 
+**[Launch Interactive 160-Bit Kademlia DHT Blueprint Workbench →](https://meshweaver-dht.vercel.app)**
+
 **MeshWeaver** is a zero-dependency, peer-to-peer (P2P) asynchronous task broker built in 100% pure Python using `asyncio` and a Kademlia Distributed Hash Table (DHT). Designed specifically for edge computing clusters (micro-servers, edge gateways, robotics, or Raspberry Pis), MeshWeaver completely eliminates centralized message brokers like Redis, Celery, or RabbitMQ.
 
 When a node submits a compute task, the network cryptographically negotiates and dynamically routes the workload to the peer with the lowest reported CPU load. If a worker node drops offline mid-execution, heartbeat gossip monitors detect the dropout within 3 seconds and automatically re-dispatch the task to another healthy peer.
+
+---
+
+## 📐 Interactive Drafting Room Blueprint Workbench (`web/`)
+
+Explore MeshWeaver live in your browser at **[https://meshweaver-dht.vercel.app](https://meshweaver-dht.vercel.app)** — built with **Vite + React 18 + TypeScript + Tailwind CSS** following a strict **Drafting Room** blueprint aesthetic (`#173A66` graph grid, `#9FC6FF` linework, `#EAF3FF` ink, 45° diagonal hatching, `0px` corners, `Saira` + `Spline Sans Mono`).
+
+| Sheet | Module | Live Capabilities |
+| :---: | :--- | :--- |
+| **01** | **160-Bit Kademlia DHT & P2P Topology** | Interactive SVG ring (`6`–`12` nodes) with Web Crypto SHA-1 40-char hex Node IDs, real `BigInt` XOR distance & k-bucket index calculator, chaos controls (`SPIKE CPU LOAD`, `KILL NODE`, `RESTORE NODE`, `TRIGGER GOSSIP ROUND`), and `<3s` heartbeat watchdog failover. |
+| **02** | **Distributed Compute Task Dispatcher** | Real in-browser execution routed to the lowest-CPU peer with `O(log N)` hop trace and real **HMAC-SHA256** payload signing via Web Crypto: **Monte Carlo π**, **Prime Sieve**, **SHA-256 Hash Batch**, and **Matrix Multiplication (`N×N`)**. |
+| **03** | **K-Bucket Inspector & Broker Comparison** | Live per-node k-bucket routing table (`k=20`) sorted by XOR distance plus hatched blueprint bar comparison vs **Celery + RabbitMQ** (350 MB RAM, SPOF) and **Redis Queue** (120 MB RAM, SPOF). |
+| **04** | **Pure-Python SDK & CLI Reference** | Copy-ready `pip install -e .`, `meshweaver start --dashboard`, async `MeshNode` snippets, and module architecture index. |
+
+Run the web workbench locally:
+
+```bash
+cd web
+npm install
+npm run dev
+```
 
 ---
 
